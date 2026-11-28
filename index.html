@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vistula extended task manager with Supabase categories and filters.">
+  <title>Vistula Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">VISTULA UNIVERSITY · TEAM PROJECT IT</p>
+        <h1>Task Manager <span>Extended</span></h1>
+        <p class="subtitle">Plan your work, organise your priorities, and track your progress.</p>
+      </div>
+      <div class="student-card">STUDENT ID <strong id="student-id">73491</strong></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-strip" aria-label="Task overview">
+      <article><span>Total tasks</span><strong id="total-count">0</strong></article>
+      <article><span>Completed</span><strong id="completed-count">0</strong></article>
+      <article><span>Incomplete</span><strong id="incomplete-count">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">GET STARTED</p><h2 id="form-heading">Create a task</h2></div>
+        <span class="section-mark">01</span>
+      </div>
+      <form id="task-form">
+        <div class="form-grid">
+          <label>Task title<input id="task-title" type="text" maxlength="160" placeholder="e.g. Prepare database assignment" required></label>
+          <label>Category<select id="task-category" required><option value="">Select a category</option></select></label>
+          <label class="full-width">Description<textarea id="task-description" rows="3" placeholder="Add details (optional)"></textarea></label>
+        </div>
+        <div class="form-actions">
+          <button class="button primary" id="task-submit" type="submit">Add task</button>
+          <button class="button secondary hidden" id="cancel-edit" type="button">Cancel edit</button>
+        </div>
+      </form>
+      <p id="status-message" class="status" role="status" aria-live="polite">Connect your demonstration Supabase project to get started.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">ORGANISATION</p><h2>Manage categories</h2></div>
+        <span class="section-mark">02</span>
+      </div>
+      <form id="category-form" class="category-form">
+        <label class="sr-only" for="category-name">New category name</label>
+        <input id="category-name" type="text" maxlength="80" placeholder="New category name" required>
+        <button class="button secondary" type="submit">Add category</button>
+      </form>
+      <div id="category-list" class="category-list"><span class="muted">Categories will appear here.</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>My tasks</h2></div>
+        <span class="section-mark">03</span>
+      </div>
+      <div class="filters">
+        <label>Category
+          <select id="filter-category"><option value="">All categories</option></select>
+        </label>
+        <label>Status
+          <select id="filter-status">
+            <option value="all">All tasks</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </label>
+        <button class="button secondary" id="clear-filters" type="button">Clear filters</button>
+      </div>
+      <div id="task-list" class="task-list"><p class="muted">Tasks will appear here after connecting Supabase.</p></div>
+    </section>
+
+    <nav class="page-links" aria-label="Project pages">
+      <a href="statistics.html">View task statistics <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer>Vistula University · Team Project – IT · Student 73491</footer>
+</body>
+</html>
